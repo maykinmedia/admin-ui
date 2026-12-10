@@ -1,13 +1,15 @@
+import { type DotPath, getByDotSeparatedPath } from "@maykin-ui/client-common";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import Color from "color";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { FIXTURE_PRODUCTS } from "../../.storybook/fixtures/products";
 import { THEMES, ThemeId, ThemeName } from "../../.storybook/preview";
 import {
   Badge,
   Body,
+  Button,
   Card,
   Column,
   Form,
@@ -19,6 +21,7 @@ import {
   Toolbar,
 } from "../components";
 import BlueSuedeShoes from "../design-tokens/tokens/themes/blue-suede-shoes.json";
+import LittleGreenBag from "../design-tokens/tokens/themes/little-green-bag.json";
 import PaintItBlack from "../design-tokens/tokens/themes/paint-it-black.json";
 import PurpleRain from "../design-tokens/tokens/themes/purple-rain.json";
 import { FormField, isPrimitive } from "../lib";
@@ -37,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 export const ThemeDesignerStory: Story = {
   name: "ThemeDesigner",
   args: {},
-  render: (args, { globals }) => {
+  render: (_, { globals }) => {
     const theme = globals.theme as ThemeName | "";
     const themeId: ThemeId = THEMES[theme || "system"];
     const prefersDark = window.matchMedia(
@@ -48,6 +51,8 @@ export const ThemeDesignerStory: Story = {
     switch (themeId) {
       case "blue-suede-shoes":
         return <ThemeDesigner theme={BlueSuedeShoes} />;
+      case "little-green-bag":
+        return <ThemeDesigner theme={LittleGreenBag} />;
       case "purple-rain":
         return <ThemeDesigner theme={PurpleRain} />;
       case "paint-it-black":
@@ -166,6 +171,7 @@ function ThemeDesigner({ theme }: { theme: Theme }) {
    *   }
    * }
    *
+   * @param theme
    * @param {CSSVariableDictionary} data - The input data object, where keys represent hierarchical paths separated by "--" or "-".
    * @return {Object} A nested JSON object reflecting the hierarchical structure implied by the input keys.
    */
@@ -186,20 +192,37 @@ function ThemeDesigner({ theme }: { theme: Theme }) {
       // Due to JS' "pass by reference" behavior for objects, mutations are
       // reflected in `result`.
       let current: JSON = result;
+      let previous: JSON = {};
+
+      let previousPart = "";
+
+      // Reconstruct the path, one by one.
+      let path: DotPath<Theme> = "" as DotPath<Theme>;
 
       parts.forEach((part, i) => {
+        path = `${path}${path ? "." : ""}${part}` as DotPath<Theme>;
+
+        try {
+          getByDotSeparatedPath(theme, path);
+        } catch {
+          part = `${previousPart}-${part}`;
+          current = previous;
+        }
+
         const isLast = i === parts.length - 1;
         const type = isLast ? "leaf" : "branch";
 
         switch (type) {
           case "branch": // The "root" or a "branch" in the object containing nested tokens segments.
             current[part] ??= {}; // Create the object if it doesn't exist yet.
+            previous = current;
             current = current[part] as JSON; // Update `current` with new branch of the `result` object.
             break;
 
           case "leaf": // A "leaf" in the object containing the value object.
             current[part] = { value: data[key as CSSVariableName] };
         }
+        previousPart = part;
       });
     }
     return result;
@@ -210,6 +233,17 @@ function ThemeDesigner({ theme }: { theme: Theme }) {
   for (const [key, value] of Object.entries(CSSVariablesState)) {
     root.style.setProperty(key, value);
   }
+
+  const css = useMemo(
+    () => serializeCSS(CSSVariablesState),
+    [theme, CSSVariablesState],
+  );
+
+  const json = useMemo(
+    () => JSON.stringify(serializeJSON(theme, CSSVariablesState), null, 2),
+    [theme, CSSVariablesState],
+  );
+
   return (
     <Card>
       <Grid gutter={false}>
@@ -225,22 +259,32 @@ function ThemeDesigner({ theme }: { theme: Theme }) {
               </Body>
             </Tab>
             <Tab label="CSS">
+              <Toolbar align="end" variant="alt">
+                <Button
+                  variant="primary"
+                  onClick={() => navigator.clipboard.writeText(css)}
+                >
+                  Copy
+                </Button>
+              </Toolbar>
               <Body>
-                <P>
-                  <pre>{serializeCSS(CSSVariablesState)}</pre>
+                <P as="div">
+                  <pre>{css}</pre>
                 </P>
               </Body>
             </Tab>
             <Tab label="JSON">
+              <Toolbar align="end" variant="alt">
+                <Button
+                  variant="primary"
+                  onClick={() => navigator.clipboard.writeText(json)}
+                >
+                  Copy
+                </Button>
+              </Toolbar>
               <Body>
-                <P>
-                  <pre>
-                    {JSON.stringify(
-                      serializeJSON(theme, CSSVariablesState),
-                      null,
-                      2,
-                    )}
-                  </pre>
+                <P as="div">
+                  <pre>{json}</pre>
                 </P>
               </Body>
             </Tab>
@@ -372,7 +416,6 @@ function ThemeDesignerForm<T extends FormField & { name: string }>({
       showActions={false}
       showRequiredIndicator={false}
       showRequiredExplanation={false}
-      // @ts-expect-error - fixme: Form and validate could use improvements.
       validate={validate}
       validateOnChange={true}
     />
@@ -391,10 +434,22 @@ const ThemeDesignerPreview = () => (
     ]}
     dataGridProps={{ objectList: FIXTURE_PRODUCTS }}
     primaryNavigationItems={[
-      { children: <Outline.HomeIcon />, title: "Home" },
+      {
+        children: <Outline.HomeIcon />,
+        componentType: "button",
+        title: "Home",
+      },
       "spacer",
-      { children: <Outline.CogIcon />, title: "Instellingen" },
-      { children: <Outline.ArrowRightOnRectangleIcon />, title: "Uitloggen" },
+      {
+        children: <Outline.CogIcon />,
+        componentType: "button",
+        title: "Instellingen",
+      },
+      {
+        children: <Outline.ArrowRightOnRectangleIcon />,
+        componentType: "button",
+        title: "Uitloggen",
+      },
     ]}
     secondaryNavigationItems={[
       <Badge key="badge">In bewerking</Badge>,
@@ -406,6 +461,7 @@ const ThemeDesignerPreview = () => (
             Tussentijds Opslaan
           </>
         ),
+        componentType: "button",
         pad: "h",
         variant: "transparent",
         wrap: false,
@@ -417,6 +473,7 @@ const ThemeDesignerPreview = () => (
             Opslaan en afsluiten
           </>
         ),
+        componentType: "button",
         pad: "h",
         variant: "primary",
         wrap: false,
@@ -431,6 +488,7 @@ const ThemeDesignerPreview = () => (
             Lorem ipsum<Badge variant="success">Verwerkt</Badge>
           </>
         ),
+        componentType: "button",
         justify: true,
         variant: "transparent",
       },
@@ -441,6 +499,7 @@ const ThemeDesignerPreview = () => (
             Dolor<Badge variant="warning">In behandeling</Badge>
           </>
         ),
+        componentType: "button",
         justify: true,
         variant: "transparent",
       },
@@ -451,6 +510,7 @@ const ThemeDesignerPreview = () => (
             Sit<Badge variant="danger">Actie vereist</Badge>
           </>
         ),
+        componentType: "button",
         justify: true,
         variant: "transparent",
       },
@@ -463,61 +523,8 @@ const ThemeDesignerPreview = () => (
         ),
         justify: true,
         variant: "transparent",
+        componentType: "button",
       },
     ]}
   />
 );
-
-//
-// TODO: These may be candidates for client common.
-//
-
-/**
- * Recursive type to infer the type at a dot-separated path
- */
-type DotPathValue<T, P extends string> = P extends `${infer Key}.${infer Rest}`
-  ? Key extends keyof T
-    ? DotPathValue<T[Key], Rest>
-    : Key extends `${number}`
-      ? T extends Array<infer U>
-        ? DotPathValue<U, Rest>
-        : unknown
-      : unknown
-  : P extends keyof T
-    ? T[P]
-    : P extends `${number}`
-      ? T extends Array<infer U>
-        ? U
-        : unknown
-      : unknown;
-
-/**
- * Get a nested value from an object using a dot-separated path.
- * Works for objects and arrays.
- */
-function getByDotSeparatedPath<
-  T extends Record<string, unknown> | unknown[],
-  P extends string,
->(object: T, path: P): DotPathValue<T, P> | undefined {
-  const parts = path.split(".");
-  let obj: unknown = object;
-
-  for (const part of parts) {
-    if (obj === null || obj === undefined) return undefined;
-
-    if (Array.isArray(obj)) {
-      const index = Number(part);
-      if (!Number.isInteger(index) || index < 0 || index >= obj.length) {
-        return undefined;
-      }
-      obj = obj[index];
-    } else if (typeof obj === "object") {
-      if (!(part in obj)) return undefined;
-      obj = (obj as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-
-  return obj as DotPathValue<T, P> | undefined;
-}

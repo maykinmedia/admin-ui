@@ -7,6 +7,7 @@ import { allModes } from "./modes";
 
 export const THEMES = {
   "Blue suede shoes": "blue-suede-shoes",
+  "Little green bag": "little-green-bag",
   "Purple rain": "purple-rain",
   "Paint it black (dark mode)": "paint-it-black",
   system: "",

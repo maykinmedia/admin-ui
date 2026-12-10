@@ -8,65 +8,151 @@
   "theme": {
     "brand": {
       "primary": {
-        "default": { "value": "#A89EFF" },
-        "hover": { "value": "#A89EFF" },
-        "pressed": { "value": "#A89EFF" },
-        "active": { "value": "#A89EFF" },
-        "contrast": { "value": "#341A90" }
+        "default": {
+          "value": "#a995ff"
+        },
+        "hover": {
+          "value": "#bbaaff"
+        },
+        "pressed": {
+          "value": "#8f79eb"
+        },
+        "active": {
+          "value": "#a995ff"
+        },
+        "contrast": {
+          "value": "#1b103d"
+        }
       },
       "secondary": {
-        "default": { "value": "#E7E0FF" },
-        "hover": { "value": "#E7E0FF" },
-        "pressed": { "value": "#E7E0FF" },
-        "active": { "value": "#E7E0FF" },
-        "contrast": { "value": "#341A90" }
+        "default": {
+          "value": "#302653"
+        },
+        "hover": {
+          "value": "#3b3064"
+        },
+        "pressed": {
+          "value": "#473b70"
+        },
+        "active": {
+          "value": "#302653"
+        },
+        "contrast": {
+          "value": "#dcd2ff"
+        }
       },
       "accent": {
-        "default": { "value": "#E7E0FF" },
-        "hover": { "value": "#E7E0FF" },
-        "pressed": { "value": "#E7E0FF" },
-        "active": { "value": "#E7E0FF" },
-        "contrast": { "value": "#341A90" }
+        "default": {
+          "value": "#201e2b"
+        },
+        "hover": {
+          "value": "#3b3064"
+        },
+        "pressed": {
+          "value": "#473b70"
+        },
+        "active": {
+          "value": "#44366f"
+        },
+        "contrast": {
+          "value": "#dcd2ff"
+        }
       }
     },
     "base": {
-      "background": { "value": "#212121" },
-      "background-alternate": { "value": "#2D2D2D" },
-      "foreground": { "value": "#FFFFFF" },
-      "foreground-disabled": { "value": "#8A93A1" },
-      "foreground-muted": { "value": "#B3BDC9" },
-      "border": { "value": "#CCCCCC" },
-      "shadow": { "value": "rgba(0, 0, 0, 0.60)" },
-      "link": { "value": "#887AFF" }
+      "background": {
+        "value": "#17151f"
+      },
+      "background-alternate": {
+        "value": "#211e2b"
+      },
+      "foreground": {
+        "value": "#d3cce5"
+      },
+      "foreground-disabled": {
+        "value": "#777381"
+      },
+      "foreground-muted": {
+        "value": "#b0acba"
+      },
+      "border": {
+        "value": "#494553"
+      },
+      "shadow": {
+        "value": "#000000"
+      },
+      "link": {
+        "value": "#a995ff"
+      }
     },
     "intent": {
       "success": {
-        "default": { "value": "#EDFFF3" },
-        "hover": { "value": "#EDFFF3" },
-        "pressed": { "value": "#EDFFF3" },
-        "active": { "value": "#EDFFF3" },
-        "contrast": { "value": "#2E843D" }
+        "default": {
+          "value": "#193a2b"
+        },
+        "hover": {
+          "value": "#214834"
+        },
+        "pressed": {
+          "value": "#153124"
+        },
+        "active": {
+          "value": "#193a2b"
+        },
+        "contrast": {
+          "value": "#78d99a"
+        }
       },
       "warning": {
-        "default": { "value": "#FFEEE1" },
-        "hover": { "value": "#FFEEE1" },
-        "pressed": { "value": "#FFEEE1" },
-        "active": { "value": "#FFEEE1" },
-        "contrast": { "value": "#AC501B" }
+        "default": {
+          "value": "#49301f"
+        },
+        "hover": {
+          "value": "#583a25"
+        },
+        "pressed": {
+          "value": "#3d281b"
+        },
+        "active": {
+          "value": "#49301f"
+        },
+        "contrast": {
+          "value": "#ffb77d"
+        }
       },
       "danger": {
-        "default": { "value": "#FFE3E3" },
-        "hover": { "value": "#FFE3E3" },
-        "pressed": { "value": "#FFE3E3" },
-        "active": { "value": "#FFE3E3" },
-        "contrast": { "value": "#D10000" }
+        "default": {
+          "value": "#4a252b"
+        },
+        "hover": {
+          "value": "#5b2c34"
+        },
+        "pressed": {
+          "value": "#3d1d23"
+        },
+        "active": {
+          "value": "#4a252b"
+        },
+        "contrast": {
+          "value": "#ff858d"
+        }
       },
       "info": {
-        "default": { "value": "#E3FFFF" },
-        "hover": { "value": "#E3FFFF" },
-        "pressed": { "value": "#E3FFFF" },
-        "active": { "value": "#E3FFFF" },
-        "contrast": { "value": "#007C85" }
+        "default": {
+          "value": "#193b45"
+        },
+        "hover": {
+          "value": "#204b56"
+        },
+        "pressed": {
+          "value": "#15313a"
+        },
+        "active": {
+          "value": "#193b45"
+        },
+        "contrast": {
+          "value": "#75dce5"
+        }
       }
     }
   }
