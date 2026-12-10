@@ -1,4 +1,6 @@
 import {
+  type DotPath,
+  getByDotSeparatedPath,
   isLink,
   serializeElement,
   serializeFormElement,
@@ -11,7 +13,6 @@ import {
   DEFAULT_URL_FIELDS,
   TypedField,
   TypedSerializedFormData,
-  getByDotSeparatedPath,
   getErrorFromErrors,
   isPrimitive,
 } from "../../../lib";
@@ -79,7 +80,8 @@ export const DataGridContentCell = <
     ? field.valueTransform(rowData)
     : getByDotSeparatedPath(
         rowData,
-        field.valueLookup || field.name.toString(),
+        field.valueLookup || (field.name.toString() as DotPath<T>),
+        false,
       );
 
   const valueIsPrimitive = isPrimitive(value);

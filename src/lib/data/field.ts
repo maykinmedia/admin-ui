@@ -1,3 +1,5 @@
+import { DotPath } from "@maykin-ui/client-common";
+
 import { LoadOptionsFn, Option } from "../../components";
 import { FormField, getFormFieldTypeByFieldType } from "../form";
 import { typeByDataArray } from "./data";
@@ -54,7 +56,7 @@ export type TypedField<T extends object = Record<string, unknown>> = {
    * The "lookup" (dot separated) to use for this field while filtering (e.g.
    * "._expand.zaaktype.omschrijving").
    */
-  valueLookup?: string;
+  valueLookup?: DotPath<T>;
 
   /**
    * A function transforming `T` to a value.
