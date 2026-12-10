@@ -21,6 +21,7 @@ import {
   Toolbar,
 } from "../components";
 import BlueSuedeShoes from "../design-tokens/tokens/themes/blue-suede-shoes.json";
+import LittleGreenBag from "../design-tokens/tokens/themes/little-green-bag.json";
 import PaintItBlack from "../design-tokens/tokens/themes/paint-it-black.json";
 import PurpleRain from "../design-tokens/tokens/themes/purple-rain.json";
 import { FormField, isPrimitive } from "../lib";
@@ -50,6 +51,8 @@ export const ThemeDesignerStory: Story = {
     switch (themeId) {
       case "blue-suede-shoes":
         return <ThemeDesigner theme={BlueSuedeShoes} />;
+      case "little-green-bag":
+        return <ThemeDesigner theme={LittleGreenBag} />;
       case "purple-rain":
         return <ThemeDesigner theme={PurpleRain} />;
       case "paint-it-black":

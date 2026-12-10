@@ -3,72 +3,156 @@
     "value": "light"
   },
   "_name": {
-    "value": "blue-suede-shoes"
+    "value": "little-green-bag"
   },
   "theme": {
     "brand": {
       "primary": {
-        "default": { "value": "#2078C5" },
-        "hover": { "value": "#2573B2" },
-        "pressed": { "value": "#1A5C94" },
-        "active": { "value": "#2078C5" },
-        "contrast": { "value": "#FFFFFF" }
+        "default": {
+          "value": "#00757a"
+        },
+        "hover": {
+          "value": "#006468"
+        },
+        "pressed": {
+          "value": "#005256"
+        },
+        "active": {
+          "value": "#006468"
+        },
+        "contrast": {
+          "value": "#ffffff"
+        }
       },
       "secondary": {
-        "default": { "value": "#BBDDF1" },
-        "hover": { "value": "#BBDDF1" },
-        "pressed": { "value": "#BBDDF1" },
-        "active": { "value": "#BBDDF1" },
-        "contrast": { "value": "#333333" }
+        "default": {
+          "value": "#bbddf1"
+        },
+        "hover": {
+          "value": "#bbddf1"
+        },
+        "pressed": {
+          "value": "#bbddf1"
+        },
+        "active": {
+          "value": "#bbddf1"
+        },
+        "contrast": {
+          "value": "#333333"
+        }
       },
       "accent": {
-        "default": { "value": "#E9F1F9" },
-        "hover": { "value": "#BBDDF1" },
-        "pressed": { "value": "#E9F1F9" },
-        "active": { "value": "#E9F1F9" },
-        "contrast": { "value": "#1A5C94" }
+        "default": {
+          "value": "#e9f1f9"
+        },
+        "hover": {
+          "value": "#bbddf1"
+        },
+        "pressed": {
+          "value": "#e9f1f9"
+        },
+        "active": {
+          "value": "#e9f1f9"
+        },
+        "contrast": {
+          "value": "#1a5c94"
+        }
       }
     },
     "base": {
-      "background": { "value": "#FFFFFF" },
-      "background-alternate": { "value": "#F7F7F7" },
-      "foreground": { "value": "#333333" },
-      "foreground-disabled": { "value": "#767676" },
-      "foreground-muted": { "value": "#595959" },
-      "border": { "value": "#949494" },
-      "shadow": {
-        "value": "rgba(0, 0, 0, 0.10)"
+      "background": {
+        "value": "#ffffff"
       },
-      "link": { "value": "#2078C5" }
+      "background-alternate": {
+        "value": "#f7f7f7"
+      },
+      "foreground": {
+        "value": "#333333"
+      },
+      "foreground-disabled": {
+        "value": "#767676"
+      },
+      "foreground-muted": {
+        "value": "#595959"
+      },
+      "border": {
+        "value": "#949494"
+      },
+      "shadow": {
+        "value": "#000000"
+      },
+      "link": {
+        "value": "#00757a"
+      }
     },
     "intent": {
       "success": {
-        "default": { "value": "#EDFFF3" },
-        "hover": { "value": "#EDFFF3" },
-        "pressed": { "value": "#EDFFF3" },
-        "active": { "value": "#EDFFF3" },
-        "contrast": { "value": "#2E843D" }
+        "default": {
+          "value": "#edfff3"
+        },
+        "hover": {
+          "value": "#edfff3"
+        },
+        "pressed": {
+          "value": "#edfff3"
+        },
+        "active": {
+          "value": "#edfff3"
+        },
+        "contrast": {
+          "value": "#2e843d"
+        }
       },
       "warning": {
-        "default": { "value": "#FFEEE1" },
-        "hover": { "value": "#FFEEE1" },
-        "pressed": { "value": "#FFEEE1" },
-        "active": { "value": "#FFEEE1" },
-        "contrast": { "value": "#AC501B" }
+        "default": {
+          "value": "#ffeee1"
+        },
+        "hover": {
+          "value": "#ffeee1"
+        },
+        "pressed": {
+          "value": "#ffeee1"
+        },
+        "active": {
+          "value": "#ffeee1"
+        },
+        "contrast": {
+          "value": "#ac501b"
+        }
       },
       "danger": {
-        "default": { "value": "#FFE3E3" },
-        "hover": { "value": "#FFE3E3" },
-        "pressed": { "value": "#FFE3E3" },
-        "active": { "value": "#FFE3E3" },
-        "contrast": { "value": "#D10000" }
+        "default": {
+          "value": "#ffe3e3"
+        },
+        "hover": {
+          "value": "#ffe3e3"
+        },
+        "pressed": {
+          "value": "#ffe3e3"
+        },
+        "active": {
+          "value": "#ffe3e3"
+        },
+        "contrast": {
+          "value": "#d10000"
+        }
       },
       "info": {
-        "default": { "value": "#E3FFFF" },
-        "hover": { "value": "#E3FFFF" },
-        "pressed": { "value": "#E3FFFF" },
-        "active": { "value": "#E3FFFF" },
-        "contrast": { "value": "#007C85" }
+        "default": {
+          "value": "#e3ffff"
+        },
+        "hover": {
+          "value": "#e3ffff"
+        },
+        "pressed": {
+          "value": "#e3ffff"
+        },
+        "active": {
+          "value": "#e3ffff"
+        },
+        "contrast": {
+          "value": "#007c85"
+        }
       }
     }
   }
