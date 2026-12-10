@@ -1,0 +1,75 @@
+{
+  "_colorScheme": {
+    "value": "light"
+  },
+  "_name": {
+    "value": "blue-suede-shoes"
+  },
+  "theme": {
+    "brand": {
+      "primary": {
+        "default": { "value": "#2078C5" },
+        "hover": { "value": "#2573B2" },
+        "pressed": { "value": "#1A5C94" },
+        "active": { "value": "#2078C5" },
+        "contrast": { "value": "#FFFFFF" }
+      },
+      "secondary": {
+        "default": { "value": "#BBDDF1" },
+        "hover": { "value": "#BBDDF1" },
+        "pressed": { "value": "#BBDDF1" },
+        "active": { "value": "#BBDDF1" },
+        "contrast": { "value": "#333333" }
+      },
+      "accent": {
+        "default": { "value": "#E9F1F9" },
+        "hover": { "value": "#BBDDF1" },
+        "pressed": { "value": "#E9F1F9" },
+        "active": { "value": "#E9F1F9" },
+        "contrast": { "value": "#1A5C94" }
+      }
+    },
+    "base": {
+      "background": { "value": "#FFFFFF" },
+      "background-alternate": { "value": "#F7F7F7" },
+      "foreground": { "value": "#333333" },
+      "foreground-disabled": { "value": "#767676" },
+      "foreground-muted": { "value": "#595959" },
+      "border": { "value": "#949494" },
+      "shadow": {
+        "value": "rgba(0, 0, 0, 0.10)"
+      },
+      "link": { "value": "#2078C5" }
+    },
+    "intent": {
+      "success": {
+        "default": { "value": "#EDFFF3" },
+        "hover": { "value": "#EDFFF3" },
+        "pressed": { "value": "#EDFFF3" },
+        "active": { "value": "#EDFFF3" },
+        "contrast": { "value": "#2E843D" }
+      },
+      "warning": {
+        "default": { "value": "#FFEEE1" },
+        "hover": { "value": "#FFEEE1" },
+        "pressed": { "value": "#FFEEE1" },
+        "active": { "value": "#FFEEE1" },
+        "contrast": { "value": "#AC501B" }
+      },
+      "danger": {
+        "default": { "value": "#FFE3E3" },
+        "hover": { "value": "#FFE3E3" },
+        "pressed": { "value": "#FFE3E3" },
+        "active": { "value": "#FFE3E3" },
+        "contrast": { "value": "#D10000" }
+      },
+      "info": {
+        "default": { "value": "#E3FFFF" },
+        "hover": { "value": "#E3FFFF" },
+        "pressed": { "value": "#E3FFFF" },
+        "active": { "value": "#E3FFFF" },
+        "contrast": { "value": "#007C85" }
+      }
+    }
+  }
+}
