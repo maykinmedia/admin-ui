@@ -83,6 +83,7 @@ export const InputComponent: Story = {
     name: "input",
     placeholder: "e.g. John Doe",
     type: "text",
+    disabled: false,
   },
   argTypes: FORM_TEST_ARG_TYPES,
   decorators: [FORM_TEST_DECORATOR],
