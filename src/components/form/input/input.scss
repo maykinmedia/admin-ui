@@ -68,6 +68,16 @@
     color: var(--typography-color-muted);
     opacity: 0.4;
   }
+  &:disabled,
+  &--disabled {
+    cursor: not-allowed;
+  }
+  &:disabled[type="checkbox"],
+  &:disabled[type="radio"],
+  &--disabled[type="checkbox"],
+  &--disabled[type="radio"] {
+    cursor: not-allowed;
+  }
 
   &::placeholder {
     color: var(--typography-color-muted);

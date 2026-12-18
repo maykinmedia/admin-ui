@@ -21,6 +21,7 @@ export const CheckboxComponent: Story = {
     children: "Click me!",
     name: "input",
     value: "on",
+    disabled: false,
   },
   argTypes: FORM_TEST_ARG_TYPES,
   decorators: [FORM_TEST_DECORATOR],
