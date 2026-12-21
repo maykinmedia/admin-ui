@@ -29,5 +29,6 @@ export const OlComponent: Story = {
         <Li>Nullam non faucibus lorem, nec egestas ante.</Li>
       </>
     ),
+    size: "s",
   },
 };

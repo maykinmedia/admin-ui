@@ -19,4 +19,8 @@
   .mykn-ol {
     padding-inline-start: var(--sizes-spacing-xs-h);
   }
+  &--size-xs {
+    font-size: var(--typography-font-size-body-xs);
+    line-height: var(--typography-line-height-body-xs);
+  }
 }
