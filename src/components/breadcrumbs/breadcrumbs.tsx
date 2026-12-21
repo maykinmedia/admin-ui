@@ -27,6 +27,13 @@ export type BreadcrumbsProps = {
 };
 
 /**
+ * Returns whether the click should be left to the browser, e.g. to open the
+ * link in a new tab or window.
+ * @param e the click event
+ */
+const isModifiedClick = (e: React.MouseEvent<HTMLAnchorElement>) =>
+  e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+/**
  * Breadcrumbs component
  * @param pathItems the href items to display
  * @param onClick the onClick handler that will be called when the item is clicked
@@ -56,7 +63,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 href={item.href}
                 muted={!isLastItem}
                 textDecoration="none"
-                onClick={() => onClick?.(item.href)}
+                aria-current={isLastItem ? "page" : undefined}
+                onClick={(e) => {
+                  if (!onClick || isModifiedClick(e)) return;
+                  e.preventDefault();
+                  onClick(item.href);
+                }}
               >
                 {item.label}
               </A>
