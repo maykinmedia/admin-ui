@@ -11,21 +11,20 @@ const meta: Meta<typeof Breadcrumbs> = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
 export const BreadcrumbsComponent: Story = {
   args: {
     items: [
       {
         label: "Home",
-        path: "/",
+        href: "/",
       },
       {
         label: "Breadcrumbs",
-        path: "/breadcrumbs",
+        href: "/breadcrumbs",
       },
       {
         label: "Current page",
-        path: "/breadcrumbs/current",
+        href: "/breadcrumbs/current",
       },
     ],
   },
