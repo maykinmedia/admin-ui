@@ -1,7 +1,6 @@
 import clsx from "clsx";
 import React from "react";
 
-import { PProps } from "../p";
 import "./ol.scss";
 
 export type OlProps = React.HTMLAttributes<HTMLOListElement> & {
@@ -12,7 +11,7 @@ export type OlProps = React.HTMLAttributes<HTMLOListElement> & {
   listStyle?: "decimal" | "none";
 
   /** The size of the text. */
-  size?: PProps["size"];
+  size?: "s" | "xs";
 };
 
 /**
