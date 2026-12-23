@@ -1,0 +1,32 @@
+.mykn-phase-circle {
+  --mykn-phase-circle-color-background: var(--theme-brand-secondary-default);
+  --mykn-phase-circle-color-border: var(--theme-brand-secondary-contrast);
+  --mykn-phase-circle-size: 24px;
+
+  background-color: var(--mykn-phase-circle-color-background);
+  border: 1px solid var(--mykn-phase-circle-color-border);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: inline-block;
+  flex-shrink: 0;
+  height: var(--mykn-phase-circle-size);
+  width: var(--mykn-phase-circle-size);
+
+  &--variant-creation {
+    --mykn-phase-circle-color-background: var(--theme-intent-success-default);
+    --mykn-phase-circle-color-border: var(--theme-intent-success-contrast);
+  }
+
+  &--variant-handling {
+    --mykn-phase-circle-color-background: var(--theme-intent-info-default);
+    --mykn-phase-circle-color-border: var(--theme-intent-info-contrast);
+  }
+
+  &--variant-finalization,
+  &--variant-finalized {
+    --mykn-phase-circle-color-background: var(
+      --button-accent-disabled-background
+    );
+    --mykn-phase-circle-color-border: var(--theme-base-foreground-disabled);
+  }
+}
