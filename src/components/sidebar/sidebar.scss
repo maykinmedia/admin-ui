@@ -136,6 +136,33 @@
         padding-inline: calc(0.5 * var(--sizes-spacing-xs-h));
       }
 
+      // Center toolbar icons in the collapsed width, regardless of the
+      // toolbar's `pad`/`padSize`: the button's padding takes over the
+      // toolbar's inline padding. Icon size is 1em of the button font size,
+      // the 1px compensates for the button border.
+      .mykn-toolbar {
+        padding-inline: 0;
+      }
+
+      .mykn-toolbar .mykn-button {
+        --mykn-button-padding-h: calc(
+          (var(--mykn-collapsed-sidebar-width) - var(--mykn-button-font-size)) /
+            2 - 1px
+        );
+      }
+
+      // Hides the button labels while the sidebar is not hovered or
+      // focused. The text is made transparent so
+      // it remains the button's accessible name;
+      &:not(:has(:not(.mykn-sidebar__toggle):focus), :has(#{$self}__body:hover))
+        .mykn-toolbar
+        .mykn-button {
+        color: transparent;
+
+        .mykn-icon {
+          color: var(--mykn-button-color-text);
+        }
+      }
       .mykn-logo .mykn-logo__handle {
         transition: none;
       }
