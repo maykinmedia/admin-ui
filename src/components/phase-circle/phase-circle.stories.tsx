@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PhaseCircle } from "./phase-circle";
 
 const meta: Meta<typeof PhaseCircle> = {
-  title: "Typography/StatusCircle",
+  title: "Components/PhaseCircle",
   component: PhaseCircle,
 };
 

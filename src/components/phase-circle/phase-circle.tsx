@@ -16,7 +16,7 @@ export type PhaseCircleProps = Omit<
 };
 
 /**
- * StatusCircle component, shows a small colored circle representing a status.
+ * PhaseCircle component, shows a small colored circle representing a status.
  * @param className
  * @param label
  * @param variant
@@ -31,8 +31,8 @@ export const PhaseCircle: React.FC<PhaseCircleProps> = ({
 }) => (
   <span
     className={clsx(
-      "mykn-status-circle",
-      `mykn-status-circle--variant-${variant}`,
+      "mykn-phase-circle",
+      `mykn-phase-circle--variant-${variant}`,
       className,
     )}
     role={label ? "img" : undefined}
