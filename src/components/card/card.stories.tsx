@@ -60,6 +60,22 @@ export const CardWithBorder: Story = {
   args: {
     border: true,
     title: "Card with border",
+
+    children: (
+      <Body>
+        <P>The quick brown fox jumps over the lazy dog.</P>
+      </Body>
+    ),
+
+    fullHeight: false,
+    width: 691,
+  },
+};
+
+export const CardWithWidth: Story = {
+  args: {
+    title: "Card with width",
+    width: 619,
     children: (
       <Body>
         <P>The quick brown fox jumps over the lazy dog.</P>
