@@ -13,6 +13,18 @@
       margin-block-end: var(--sizes-spacing-xs-v);
     }
   }
+  .mykn-column--direction-row > {
+    .mykn-h1,
+    .mykn-h2,
+    .mykn-h3,
+    .mykn-p,
+    .mykn-ol,
+    .mykn-ul {
+      &:not(:last-child) {
+        margin-block-end: 0;
+      }
+    }
+  }
 
   &--allow-scroll-h {
     overflow-x: auto;
