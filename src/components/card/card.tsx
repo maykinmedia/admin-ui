@@ -34,6 +34,8 @@ export type CardProps = React.PropsWithChildren<
 
   /** titleAs, a component to use as the title. */
   titleAs?: React.ElementType;
+  /** The width of the card. */
+  width?: React.CSSProperties["width"];
 };
 
 /**
@@ -47,8 +49,10 @@ export const Card: React.FC<CardProps> = ({
   direction = "column",
   justify,
   fullHeight = false,
+  style,
   title,
   titleAs: TitleComponent = H3,
+  width,
   ...props
 }) => {
   return (
@@ -63,6 +67,7 @@ export const Card: React.FC<CardProps> = ({
         },
         className,
       )}
+      style={{ width, ...style }}
       {...props}
     >
       {(actions.length || title) && (
